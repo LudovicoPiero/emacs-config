@@ -155,6 +155,9 @@
       ;; change. Benefit: you never lose bookmarks if Emacs crashes.
       bookmark-save-flag 1
 
+      ;; Disable bookmark fringe icon to reduce visual clutter.
+      bookmark-fringe-mark nil
+
       uniquify-buffer-name-style 'forward)
 
 ;;; `display-line-numbers-mode'
@@ -425,6 +428,10 @@ This should be called after changing `auto-save-list-file-prefix'."
 ;;; Text editing, indent, font, and formatting
 
 (setq
+ ;; The default step jumps text size too much per press and skips intermediate
+ ;; sizes. This gives finer control when zooming in or out.
+ text-scale-mode-step 1.06
+
  ;; Avoid automatic frame resizing when adjusting settings.
  global-text-scale-adjust-resizes-frames nil
 

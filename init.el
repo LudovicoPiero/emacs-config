@@ -25,10 +25,13 @@
 
 ;;; Load pre-init.el
 
-(if (fboundp 'minimal-emacs-load-user-init)
-    (when minimal-emacs-load-pre-init
-      (minimal-emacs-load-user-init "pre-init.el"))
-  (error "The early-init.el file failed to load"))
+(unless (bound-and-true-p minimal-emacs--early-init-loaded)
+  (error (concat "Startup failed: the early-init.el file failed to "
+                 "load. Debug by starting Emacs with: --debug-init")))
+
+(when (and minimal-emacs-load-pre-init
+           (fboundp 'minimal-emacs-load-user-init))
+  (minimal-emacs-load-user-init "pre-init.el"))
 
 ;;; Before package
 
@@ -701,7 +704,7 @@ This should be called after changing `auto-save-list-file-prefix'."
            (fboundp 'minimal-emacs-load-user-init))
   (minimal-emacs-load-user-init "post-init.el"))
 
-(setq minimal-emacs--success t)
+(setq minimal-emacs--init-loaded t)
 
 ;; Local variables:
 ;; byte-compile-warnings: (not free-vars)
